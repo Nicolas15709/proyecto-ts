@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/antenna-icon.svg" type="image/svg+xml" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sistema de monitoreo de antenas de telecomunicaciones en Guayaquil. Consulta técnica, tabla interactiva y mapa de ubicaciones." />
+  <title>Monitoreo de Antenas - Guayaquil</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+ 
+  <link rel="stylesheet" href="https://cdn.datatables.net/2.3.7/css/dataTables.dataTables.css" />
+  
+  <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div id="app">
+    <header class="header">
+      <h1>📡 Monitoreo de Antenas en Guayaquil</h1>
+      <p>Sistema de consulta técnica, tabla interactiva y visualización geográfica</p>
+      
+      <div class="stats-grid">
+        <div class="stat-card total">
+          <div class="stat-number" id="stat-total">-</div>
+          <div class="stat-label">Total Antenas</div>
+        </div>
+        <div class="stat-card active">
+          <div class="stat-number" id="stat-active">-</div>
+          <div class="stat-label">Activas</div>
+        </div>
+        <div class="stat-card maintenance">
+          <div class="stat-number" id="stat-maintenance">-</div>
+          <div class="stat-label">Mantenimiento</div>
+        </div>
+        <div class="stat-card offline">
+          <div class="stat-number" id="stat-offline">-</div>
+          <div class="stat-label">Fuera de servicio</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="layout">
+      <div class="panel">
+        <h2>Antenas Registradas</h2>
+        <div id="table-container">
+          <div class="loading-overlay" id="loading-indicator">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Cargando antenas...</div>
+          </div>
+          <table id="antennasTable"></table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Mapa de Ubicaciones</h2>
+        <div id="map"></div>
+        
+        <div class="map-legend">
+          <div class="legend-item">
+            <span class="legend-dot active"></span>
+            <span>Activa</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot maintenance"></span>
+            <span>Mantenimiento</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot offline"></span>
+            <span>Fuera de servicio</span>
+          </div>
+        </div>
+        
+        <div class="map-hint">Usa los botones "Show Location" en la tabla para ver cada antena en el mapa.</div>
+      </div>
+    </section>
+    
+    <footer class="footer">
+      <p>Municipalidad de Guayaquil — Sistema de Monitoreo de Telecomunicaciones</p>
+      <p>Desarrollado con TypeScript, DataTables y Mapbox GL JS</p>
+    </footer>
+  </div>
+
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+  
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>

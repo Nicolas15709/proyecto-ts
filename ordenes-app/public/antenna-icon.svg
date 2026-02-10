@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Base/Torre -->
+  <rect x="45" y="55" width="10" height="35" rx="2" fill="url(#grad)"/>
+  
+  <!-- Antena principal -->
+  <polygon points="50,10 40,45 60,45" fill="url(#grad)"/>
+  
+  <!-- Ondas de señal izquierda -->
+  <path d="M25,25 Q20,35 25,45" stroke="#667eea" stroke-width="3" fill="none" opacity="0.8"/>
+  <path d="M18,20 Q10,35 18,50" stroke="#667eea" stroke-width="2.5" fill="none" opacity="0.5"/>
+  <path d="M12,15 Q2,35 12,55" stroke="#667eea" stroke-width="2" fill="none" opacity="0.3"/>
+  
+  <!-- Ondas de señal derecha -->
+  <path d="M75,25 Q80,35 75,45" stroke="#764ba2" stroke-width="3" fill="none" opacity="0.8"/>
+  <path d="M82,20 Q90,35 82,50" stroke="#764ba2" stroke-width="2.5" fill="none" opacity="0.5"/>
+  <path d="M88,15 Q98,35 88,55" stroke="#764ba2" stroke-width="2" fill="none" opacity="0.3"/>
+  
+  <!-- Punto central -->
+  <circle cx="50" cy="30" r="5" fill="white"/>
+</svg>
